@@ -73,7 +73,7 @@ impl ContainerState {
                 | (Paused, Stopped)
                 | (Stopped, Running)   // restart
                 | (Stopped, Removed)
-                | (Removed, Created)   // id reuse after GC
+                | (Removed, Created) // id reuse after GC
         )
     }
 }
@@ -83,7 +83,8 @@ pub fn valid_container_id(id: &str) -> bool {
     !id.is_empty()
         && id.len() <= 128
         && id.chars().next().is_some_and(|c| c.is_ascii_alphanumeric())
-        && id.chars()
+        && id
+            .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.' || c == '-')
 }
 
@@ -266,10 +267,7 @@ impl UnpackPlan {
             return Err(RuntimeError::BadImage(m.reference.clone()));
         }
         if !m.digest.starts_with("sha256:") || m.digest.len() != 71 {
-            return Err(RuntimeError::BadImage(format!(
-                "bad digest '{}'",
-                m.digest
-            )));
+            return Err(RuntimeError::BadImage(format!("bad digest '{}'", m.digest)));
         }
         Ok(UnpackPlan {
             reference: m.reference.clone(),
@@ -357,7 +355,10 @@ impl Runtime {
             .get(id)
             .ok_or_else(|| RuntimeError::NotFound(id.to_string()))?;
         if c.state == ContainerState::Running || c.state == ContainerState::Paused {
-            return Err(RuntimeError::BadTransition(c.state, ContainerState::Removed));
+            return Err(RuntimeError::BadTransition(
+                c.state,
+                ContainerState::Removed,
+            ));
         }
         self.containers.remove(id);
         Ok(())
@@ -428,7 +429,10 @@ mod tests {
         // Act & Assert
         assert!(matches!(
             r.transition("c2", ContainerState::Stopped),
-            Err(RuntimeError::BadTransition(ContainerState::Created, ContainerState::Stopped))
+            Err(RuntimeError::BadTransition(
+                ContainerState::Created,
+                ContainerState::Stopped
+            ))
         ));
         assert!(matches!(
             r.transition("missing", ContainerState::Running),
@@ -492,8 +496,16 @@ mod tests {
             working_dir: None,
         };
         // Act & Assert
-        assert_eq!(ic.effective_argv(), vec!["/init".to_string(), "serve".to_string()]);
-        let no_ep = ImageConfig { entrypoint: vec![], cmd: vec!["app".into()], env: vec![], working_dir: None };
+        assert_eq!(
+            ic.effective_argv(),
+            vec!["/init".to_string(), "serve".to_string()]
+        );
+        let no_ep = ImageConfig {
+            entrypoint: vec![],
+            cmd: vec!["app".into()],
+            env: vec![],
+            working_dir: None,
+        };
         assert_eq!(no_ep.effective_argv(), vec!["app".to_string()]);
     }
 
