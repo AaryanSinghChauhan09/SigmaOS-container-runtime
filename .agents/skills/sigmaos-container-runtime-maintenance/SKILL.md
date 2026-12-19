@@ -1,6 +1,6 @@
 ---
 name: sigmaos-container-runtime-maintenance
-description: Maintain SigmaOS-container-runtime (container-runtime): OCI container runtime: image unpacking plans, container config generation, namespace/cgroup setup specs, and lifecycle state machine for SigmaOS
+description: "Maintain SigmaOS-container-runtime (container-runtime): OCI container runtime: image unpacking plans, container config generation, namespace/cgroup setup specs, and lifecycle state machine for SigmaOS"
 ---
 
 # SigmaOS-container-runtime Maintenance & Parity Skill
