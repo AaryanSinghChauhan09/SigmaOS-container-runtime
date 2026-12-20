@@ -16,7 +16,7 @@ Use this skill whenever modifying `SigmaOS-container-runtime` code, tests, manif
 | **Description** | OCI container runtime: image unpacking plans, container config generation, namespace/cgroup setup specs, and lifecycle state machine for SigmaOS |
 | **Version** | 0.1.0 |
 | **Kind** | service |
-| **Category** | Utilities |
+| **Category** | container-runtime |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not recorded |
@@ -45,7 +45,9 @@ Use this skill whenever modifying `SigmaOS-container-runtime` code, tests, manif
 ### 3.2 Component-Specific Rules
 
 ### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
+- Keep `COMPONENT.toml` truthful (`description`, `provides`, `depends_on`) and run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+- Load the domain skill matching this component's area (see §7) and treat the gates in `STATUS.md` §4.1/§4.1a as the definition of done.
+- On the Debian edition, prefer apt/dpkg semantics, `--dry-run`-first destructive ops, UEFI+BIOS coverage, and preseed parity; on the Arch track, pacman/libalpm equivalents.
 
 
 ### 3.3 Build & Test Commands
@@ -60,7 +62,7 @@ Compare this component against open-source operating system equivalents. Never s
 
 | Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
 |---------------|-------------------|----------------|-----|--------|
-| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+| Open-source OS equivalent | Core functionality | See STATUS.md | No competitor gap analysis recorded | Complete gap analysis for this component |
 
 ## 5. Verification Gate (before any commit)
 
