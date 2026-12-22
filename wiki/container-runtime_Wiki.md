@@ -6,7 +6,7 @@ OCI container runtime: image unpacking plans, container config generation, names
 
 SigmaOS-container-runtime is a SigmaOS component. **Kind:** service · **Category:** container-runtime
 
-**Provides:** `oci-runtime` `container-lifecycle`
+**Provides:** `oci-runtime`, `container-lifecycle`
 
 **Depends on:** (none)
 
