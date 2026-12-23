@@ -8,6 +8,7 @@ kind = "service"
 version = "0.1.0"
 format = "cargo"
 id = "sigmaos-container-runtime"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "OCI container runtime: image unpacking plans, container config generation, namespace/cgroup setup specs, and lifecycle state machine for SigmaOS"
 
