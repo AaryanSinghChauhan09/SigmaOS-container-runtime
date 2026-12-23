@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-container-runtime"
+name = "SigmaOS-container-runtime"
 kind = "service"
 version = "0.1.0"
 format = "cargo"
